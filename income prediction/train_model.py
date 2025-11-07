@@ -7,16 +7,33 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import joblib, os, json
 import streamlit as st
 
-def train_model(uploaded_file_path):
-    print("Training started...")
+# ---------------------------
+# Streamlit App UI
+# ---------------------------
+st.set_page_config(page_title="Income Prediction Trainer", layout="wide")
+st.title("💰 Financial Tracker - Income Prediction Model Trainer")
+
+st.write("""
+Upload your dataset (CSV) to train a machine learning model that predicts **Income** 
+based on features like **Expenses**, **Date**, and **Category/Product**.
+""")
+
+uploaded_file = st.file_uploader("📂 Upload your CSV file", type=["csv"])
+
+# ---------------------------
+# Model Training Function
+# ---------------------------
+def train_model(uploaded_file):
+    st.info("Training started... please wait ⏳")
 
     # Load dataset
-    df = pd.read_csv(uploaded_file_path)
-    print("Dataset loaded successfully")
+    df = pd.read_csv(uploaded_file)
+    st.success("✅ Dataset loaded successfully!")
 
     # Ensure 'Income' column exists
     if 'Income' not in df.columns:
-        raise ValueError("The dataset must contain an 'Income' column.")
+        st.error("❌ The dataset must contain an 'Income' column.")
+        return None
 
     # Handle missing values
     df = df.dropna(subset=['Income'])
@@ -53,12 +70,12 @@ def train_model(uploaded_file_path):
     X = df[feature_cols]
     y = df["Income"]
 
-    # Train-Test Split
+    # Split the dataset
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, shuffle=False
     )
 
-    # Grid Search for best model
+    # Grid Search
     param_grid = {
         "n_estimators": [100, 200],
         "max_depth": [None, 10, 20],
@@ -70,29 +87,41 @@ def train_model(uploaded_file_path):
     grid = GridSearchCV(rf, param_grid, cv=3, scoring="r2", n_jobs=-1)
     grid.fit(X_train, y_train)
 
-    # Get best model
+    # Best model
     best_rf = grid.best_estimator_
     y_pred = best_rf.predict(X_test)
 
-    # Display performance metrics
-    print("Model Performance:")
-    print(f"R² Score: {r2_score(y_test, y_pred):.3f}")
-    print(f"MAE: {mean_absolute_error(y_test, y_pred):.3f}")
-    print(f"RMSE: {np.sqrt(mean_squared_error(y_test, y_pred)):.3f}")
+    # Calculate performance metrics
+    r2 = r2_score(y_test, y_pred)
+    mae = mean_absolute_error(y_test, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test, y_pred))
 
-    # Save model and metadata
+    # Save model + metadata
     os.makedirs("model", exist_ok=True)
     joblib.dump(best_rf, "model/model.pkl")
-
     if le:
         joblib.dump(le, "model/encoder.pkl")
 
     with open("model/feature_meta.json", "w") as f:
         json.dump({"features": feature_cols}, f, indent=4)
 
-    print("Model and metadata saved successfully.")
+    # Display results
+    st.success("✅ Model trained and saved successfully!")
+    st.subheader("📊 Model Performance:")
+    st.write(f"**R² Score:** {r2:.3f}")
+    st.write(f"**MAE:** {mae:.3f}")
+    st.write(f"**RMSE:** {rmse:.3f}")
 
+    st.download_button(
+        label="📥 Download Trained Model",
+        data=open("model/model.pkl", "rb").read(),
+        file_name="model.pkl"
+    )
 
-# Run manually for testing
-if __name__ == "__main__":
-    train_model(r"C:\mca\income prediction\Clothing_Store_800rows.csv")
+# ---------------------------
+# Trigger training
+# ---------------------------
+if uploaded_file is not None:
+    train_model(uploaded_file)
+else:
+    st.info("👆 Please upload a CSV file to start training.")
