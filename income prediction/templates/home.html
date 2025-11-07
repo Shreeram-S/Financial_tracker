@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🏠 Welcome to the Financial Tracker</h1>
+
+<p>This project helps you manage your <b>Income</b> and <b>Expenses</b>, visualize data, and predict future income using <b>Machine Learning (Random Forest)</b>.</p>
+
+<div style="margin-top:20px;">
+  <a href="/transactions" class="btn">View Transactions</a>
+  <a href="/dashboard" class="btn">View Dashboard</a>
+  <a href="/export.xlsx" class="btn">⬇Download Excel</a>
+  <a href="/predict" style="padding:10px 20px;background:#884ca6;color:white;border-radius:5px;text-decoration:none;">
+  Predict Future Income
+</a>
+
+</a>
+
+</div>
+
+<style>
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  background: rgb(150, 86, 163);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.btn:hover { background: #310731; }
+</style>
+
+{% endblock %}

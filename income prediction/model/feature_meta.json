@@ -1,0 +1,8 @@
+{
+    "features": [
+        "Expenses",
+        "Month",
+        "DayOfWeek",
+        "Category_Encoded"
+    ]
+}

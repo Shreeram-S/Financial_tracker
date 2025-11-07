@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Income vs Expenses</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+    canvas {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Income vs Expenses</h1>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% else %}
+    <canvas id="chart" width="800" height="400"></canvas>
+    <h3>Predicted Next Month Income: ₹{{ future_pred }}</h3>
+
+    <script>
+      const ctx = document.getElementById('chart');
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ labels|tojson }},
+          datasets: [
+            {
+              label: 'Income',
+              data: {{ income|tojson }},
+              backgroundColor: 'rgba(46, 204, 113, 0.7)',
+              borderColor: 'rgba(39, 174, 96, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'Expenses',
+              data: {{ expenses|tojson }},
+              backgroundColor: 'rgba(231, 76, 60, 0.7)',
+              borderColor: 'rgba(192, 57, 43, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Monthly Income vs Expenses'
+            },
+            legend: { position: 'top' }
+          },
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+    </script>
+  {% endif %}
+</body>
+</html>

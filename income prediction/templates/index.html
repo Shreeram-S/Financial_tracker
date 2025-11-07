@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Financial Tracker | Train Model</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f7f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .upload-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #5a4bd1;
+      margin-bottom: 20px;
+    }
+    input[type="file"] {
+      border: 2px dashed #6c5ce7;
+      border-radius: 8px;
+      padding: 20px;
+      width: 100%;
+      cursor: pointer;
+    }
+    button {
+      background-color: #6c5ce7;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #5a4bd1;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-box">
+    <h2>Upload Your Dataset</h2>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="dataset" accept=".csv" required><br>
+      <button type="submit">Upload & Train Model</button>
+    </form>
+  </div>
+</body>
+</html>

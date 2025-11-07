@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Transactions</h1>
+
+
+
+<form method="post" style="margin-bottom:20px;">
+  <label>Date:</label>
+  <input type="date" name="date" required><br>
+
+  <label>Type:</label>
+  <select name="type" required>
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select><br>
+
+  <label>Category:</label>
+  <input type="text" name="category" placeholder="e.g. Sales" required><br>
+
+  <label>Amount:</label>
+  <input type="number" step="0.01" name="amount" required><br>
+
+  <label>Note:</label>
+  <input type="text" name="note" placeholder="Optional"><br>
+
+  <button type="submit">Add Transaction</button>
+</form>
+
+<hr>
+<h3> All Transactions</h3>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse; width:100%;">
+  <tr style="background:#eee;">
+    <th>Date</th>
+    <th>Type</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Note</th>
+  </tr>
+  {% for t in transactions %}
+  <tr>
+    <td>{{ t.date }}</td>
+    <td>{{ t.type }}</td>
+    <td>{{ t.category }}</td>
+    <td>{{ t.amount }}</td>
+    <td>{{ t.note }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No transactions found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
+<a href="{{ url_for('export_for_prediction') }}" class="btn btn-warning">
+    Export for Prediction
+</a>
